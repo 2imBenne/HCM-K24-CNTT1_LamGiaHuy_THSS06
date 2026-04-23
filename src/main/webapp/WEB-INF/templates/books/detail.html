@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chi Tiết Sách</title>
+    <style>
+        .container { width: 50%; margin: 30px auto; padding: 20px; border: 1px solid #ccc; border-radius: 8px; box-shadow: 2px 2px 10px rgba(0,0,0,0.1); }
+        .btn-back { display: inline-block; margin-top: 15px; padding: 10px 15px; background-color: #6c757d; color: white; text-decoration: none; border-radius: 5px; }
+        .btn-back:hover { background-color: #5a6268; }
+    </style>
+</head>
+<body style="font-family: Arial, sans-serif; margin: 0;">
+
+<div th:replace="~{layout/header :: appHeader('CHI TIẾT SÁCH')}"></div>
+
+<div class="container">
+    <div th:if="${book != null}">
+        <h2>Thông tin cuốn sách: <span th:text="${book.title}" style="color: #007bff;"></span></h2>
+        <hr>
+        <p><strong>Mã định danh:</strong> <span th:text="${book.id}"></span></p>
+        <p><strong>Tác giả:</strong> <span th:text="${book.author}"></span></p>
+        <p><strong>Giá bán:</strong> <span th:text="${#numbers.formatDecimal(book.price, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'" style="color: red; font-size: 1.2em;"></span></p>
+
+        <a th:href="@{/books}" class="btn-back">⬅ Quay lại danh sách tổng</a>
+    </div>
+
+    <div th:if="${book == null}">
+        <h3 style="color: red;">Không tìm thấy sách với mã định danh này!</h3>
+        <a th:href="@{/books}" class="btn-back">⬅ Quay lại danh sách tổng</a>
+    </div>
+</div>
+
+<div th:replace="~{layout/footer :: appFooter}"></div>
+
+</body>
+</html>

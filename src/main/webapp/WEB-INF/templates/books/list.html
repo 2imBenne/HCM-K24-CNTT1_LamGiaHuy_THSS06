@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách Sách</title>
+    <style>
+        table { width: 80%; margin: 20px auto; border-collapse: collapse; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #007bff; color: white; }
+        .text-center { text-align: center; }
+
+
+        .highlight-vip {
+            background-color: #fff3cd;
+            color: #856404;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body style="font-family: Arial, sans-serif; margin: 0;">
+
+<div th:replace="~{layout/header :: appHeader('DANH SÁCH SÁCH HIỆN CÓ')}"></div>
+
+<table>
+    <thead>
+    <tr>
+        <th>Mã số</th>
+        <th>Tên Sách</th>
+        <th>Tác Giả</th>
+        <th>Giá Bán (VNĐ)</th>
+        <th class="text-center">Thao tác</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="book : ${books}" th:class="${book.price >= 300000} ? 'highlight-vip' : ''">
+        <td th:text="${book.id}">1</td>
+        <td th:text="${book.title}">Tên sách</td>
+        <td th:text="${book.author}">Tác giả</td>
+        <td th:text="${#numbers.formatDecimal(book.price, 0, 'COMMA', 0, 'POINT')}">100,000</td>
+        <td class="text-center">
+            <a th:href="@{/books/{id}(id=${book.id})}" style="color: #0056b3; text-decoration: none; font-weight: bold;">Xem Chi Tiết</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<div th:replace="~{layout/footer :: appFooter}"></div>
+
+</body>
+</html>
